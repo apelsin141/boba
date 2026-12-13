@@ -1,460 +1,337 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>БОБА — Бабл-ти и кофейня в Усть-Лабинске</title>
-  <!-- Подключение Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Подключение шрифта Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            bobaBg: '#fdfaf8',
-            bobaAccent: '#e86f8c',
-            bobaAccentHover: '#d45876',
-            bobaAccentSoft: '#fcebef',
-            bobaText: '#221d1e',
-            bobaMuted: '#6e6366',
-            bobaBorder: '#efe5e8',
-          },
-          borderRadius: {
-            card: '18px',
-          }
-        }
-      }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOBA — Бабл-ти, лимонады и кофе в Усть-Лабинске</title>
+  <style>
+    :root {
+      --bg: #121013;
+      --card: #1c181e;
+      --card-2: #241f27;
+      --text: #faf6f9;
+      --muted: #b7aeb8;
+      --pink: #ff3b8d;
+      --pink-dark: #d92672;
+      --emerald: #178a64;
+      --border: rgba(255, 255, 255, 0.09);
     }
-  </script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 59, 141, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(23, 138, 100, 0.16), transparent 45%);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(18, 16, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-weight: 900; font-size: 1.35rem; letter-spacing: 0.04em;
+    }
+    .logo-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 14px var(--pink);
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--pink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 14px;
+      font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-pink {
+      background: var(--pink); color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 59, 141, 0.3);
+    }
+    .btn-pink:hover { background: var(--pink-dark); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); }
+
+    .hero {
+      padding: 44px 0 60px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 59, 141, 0.14); color: var(--pink);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+      border: 1px solid rgba(255, 59, 141, 0.25);
+    }
+    h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); line-height: 1.12; margin-bottom: 16px; }
+    h1 span { color: var(--pink); }
+    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 26px; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--muted); }
+    .hero-photo {
+      border-radius: 26px; overflow: hidden;
+      border: 1px solid rgba(255, 59, 141, 0.25);
+      aspect-ratio: 4 / 4.4;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+
+    section { padding: 52px 0; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+
+    /* Конструктор */
+    .builder {
+      background: var(--card);
+      border: 1px solid rgba(255, 59, 141, 0.25);
+      border-radius: 26px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .step-group { margin-bottom: 18px; }
+    .step-label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 14px; border-radius: 12px;
+      background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.9rem; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: rgba(255, 59, 141, 0.18);
+      border-color: var(--pink);
+      color: #fff;
+      font-weight: 600;
+    }
+    .builder-summary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .builder-summary h3 { color: var(--pink); margin-bottom: 10px; }
+    .recipe-text { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; min-height: 48px; }
+    .builder-price { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img { width: 100%; height: 240px; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body {
+      padding: 22px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-weight: 700; color: var(--pink);
+    }
+    .card-foot a { color: var(--pink); text-decoration: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0; color: var(--muted); font-size: 0.9rem; margin-top: 24px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 840px) {
+      .hero, .builder { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
-<body class="min-h-screen text-bobaText font-sans antialiased selection:bg-bobaAccentSoft selection:text-bobaAccentHover bg-gradient-to-b from-[#fce1e8] via-[#ffffff] via-55% to-[#4a3228]">
-
-  <!-- Липкая шапка сайта -->
-  <header class="sticky top-0 z-50 bg-[#fce1e8]/85 backdrop-blur-md border-b border-bobaAccent/15">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Логотип -->
-      <a href="#" class="flex items-center gap-2.5 text-bobaText font-extrabold text-xl sm:text-2xl tracking-tight">
-        <span class="bg-bobaAccent text-white px-2.5 py-1 rounded-xl text-sm sm:text-base lowercase font-bold shadow-sm">
-          boba
-        </span>
-        <span>Кофейня Боба</span>
-      </a>
-
-      <!-- Правая часть шапки: режим работы и кнопка перехода к контактам -->
-      <div class="flex items-center gap-3 sm:gap-5">
-        <span class="hidden sm:inline-block text-sm text-[#4f3a40] font-medium">
-          Ежедневно до 22:00
-        </span>
-        <a href="#contacts" class="bg-bobaAccent hover:bg-bobaAccentHover text-white font-semibold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full transition-all duration-200 shadow-sm hover:shadow active:scale-95 whitespace-nowrap">
-          Связь и соцсети
-        </a>
-      </div>
+<body>
+  <div class="glow"></div>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> boba</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Главная</a></li>
+        <li><a href="menu.html">Меню и корзина</a></li>
+        <li><a href="about.html">О кофейне и контакты</a></li>
+      </ul>
+      <a href="menu.html" class="btn btn-pink">Собрать заказ</a>
     </div>
   </header>
 
-  <!-- Первый экран (Hero) -->
-  <section class="pt-12 pb-10 sm:pt-16 sm:pb-12 px-4 sm:px-6">
-    <div class="max-w-3xl mx-auto text-center">
-      <div class="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-sm text-bobaAccentHover font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5 shadow-sm border border-white/60">
-        <span>Усть-Лабинск • Красная ул., 228</span>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">★ 4.9 на Яндекс Картах • Усть-Лабинск, ул. Красная, 228</div>
+        <h1>Тот самый <span>бабл-ти</span>, лимонады и кофе</h1>
+        <p>Готовим бабл ти на основе матчи, лимонады бабл ти с джус-боллами, классические лимонады и кофе.</p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn-pink">Открыть меню с корзиной</a>
+          <a href="#builder" class="btn btn-outline">Собрать свой Бабл-ти</a>
+        </div>
+        <div class="hero-meta">
+          <span>🕒 Ежедневно до 22:00</span>
+          <span>🥤 Все напитки по 400 ₽</span>
+        </div>
       </div>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-bobaText leading-tight mb-4">
-        Бабл-ти, спешелти кофе и свежие десерты
-      </h1>
-
-      <p class="text-base sm:text-lg text-[#4e3d42] max-w-xl mx-auto mb-8 leading-relaxed">
-        Уютная кофейня с авторскими напитками на основе тапиоки и арабики, нежными моти и сытными перекусами.
-      </p>
-
-      <!-- Плашки преимуществ -->
-      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-bobaText">
-        <span class="bg-white/85 backdrop-blur-sm border border-bobaAccent/20 px-4 py-2 rounded-2xl shadow-sm">
-          ★ 4,9 на Яндекс Картах
-        </span>
-        <span class="bg-white/85 backdrop-blur-sm border border-bobaAccent/20 px-4 py-2 rounded-2xl shadow-sm">
-          Бесплатный Wi-Fi и розетки
-        </span>
-        <span class="bg-white/85 backdrop-blur-sm border border-bobaAccent/20 px-4 py-2 rounded-2xl shadow-sm">
-          Открыто до 22:00
-        </span>
+      <div class="hero-photo">
+        <img src="hero.webp" alt="Стаканчики BOBA в зеркале" />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Секция витрины меню -->
-  <section id="menu" class="py-8 sm:py-14 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-6 sm:mb-8 tracking-tight">
-        Меню кофейни
-      </h2>
-
-      <!-- Интерактивные вкладки фильтрации -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-10" id="filter-tabs">
-        <button type="button" data-filter="all" class="tab-btn bg-bobaText text-white border border-bobaText px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm">
-          Все позиции
-        </button>
-        <button type="button" data-filter="bubble" class="tab-btn bg-white/90 text-bobaText border border-bobaBorder hover:border-bobaAccent px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          Бабл-ти
-        </button>
-        <button type="button" data-filter="coffee" class="tab-btn bg-white/90 text-bobaText border border-bobaBorder hover:border-bobaAccent px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          Кофе
-        </button>
-        <button type="button" data-filter="lemonade" class="tab-btn bg-white/90 text-bobaText border border-bobaBorder hover:border-bobaAccent px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          Бамблы и лимонады
-        </button>
-        <button type="button" data-filter="desserts" class="tab-btn bg-white/90 text-bobaText border border-bobaBorder hover:border-bobaAccent px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          Десерты
-        </button>
-        <button type="button" data-filter="food" class="tab-btn bg-white/90 text-bobaText border border-bobaBorder hover:border-bobaAccent px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          Сэндвичи
-        </button>
-      </div>
-
-      <!-- Сетка карточек витрины -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6" id="menu-grid">
-
-        <!-- 1. Бабл-ти: Клубника -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="bubble">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Бабл-ти+Клубника';"
-              alt="Бабл-ти Клубника"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Бабл-ти</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Клубника</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Шарики тапиоки, клубничный сироп, молоко и розовая матча.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">500 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">400 ₽</span>
+    <section id="builder">
+      <h2>Конструктор напитка BOBA</h2>
+      <p class="sub">Выбери основу, вкус и шарики — сформируем готовое сообщение для заказа</p>
+      <div class="builder">
+        <div>
+          <div class="step-group">
+            <span class="step-label">1. Основа напитка</span>
+            <div class="chips" id="base-chips">
+              <button class="chip active" data-val="Бабл ти на основе матчи (молоко + матча)">Бабл ти на матче</button>
+              <button class="chip" data-val="Бабл ти на розовой матче">Розовая матча</button>
+              <button class="chip" data-val="Бабл ти на голубой матче">Голубая матча</button>
+              <button class="chip" data-val="Лимонад бабл ти (содовая)">Лимонад бабл ти</button>
             </div>
           </div>
-        </article>
-
-        <!-- 2. Бабл-ти: Белый шоколад -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="bubble">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Белый+шоколад';"
-              alt="Бабл-ти Белый шоколад"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Бабл-ти</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Белый шоколад</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Тапиока, сироп белый шоколад, молоко, зелёная матча и нежный крем-чиз.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">500 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">400 ₽</span>
+          <div class="step-group">
+            <span class="step-label">2. Вкус / сироп</span>
+            <div class="chips" id="syrup-chips">
+              <button class="chip active" data-val="Клубника">Клубника</button>
+              <button class="chip" data-val="Манго">Манго</button>
+              <button class="chip" data-val="Маракуйя">Маракуйя</button>
+              <button class="chip" data-val="Кокос">Кокос</button>
+              <button class="chip" data-val="Белый шоколад">Белый шоколад</button>
+              <button class="chip" data-val="Банан">Банан</button>
+              <button class="chip" data-val="Карамель">Карамель</button>
+              <button class="chip" data-val="Ежевика-Гибискус">Ежевика-Гибискус</button>
+              <button class="chip" data-val="Кумкват-Черника">Кумкват-Черника</button>
             </div>
           </div>
-        </article>
-
-        <!-- 3. Бабл-ти: Карамель -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="bubble">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Бабл-ти+Карамель';"
-              alt="Бабл-ти Карамель"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Бабл-ти</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Карамель</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Классическая тапиока, сливочная карамель, молоко и матча.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">500 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">400 ₽</span>
+          <div class="step-group" style="margin-bottom: 0;">
+            <span class="step-label">3. Шарики</span>
+            <div class="chips" id="topping-chips">
+              <button class="chip active" data-val="Тапиока">Тапиока</button>
+              <button class="chip" data-val="Джус болл черника">Джус болл черника</button>
+              <button class="chip" data-val="Джус болл манго">Джус болл манго</button>
+              <button class="chip" data-val="Джус болл маракуйя">Джус болл маракуйя</button>
             </div>
-          </div>
-        </article>
-
-        <!-- 4. Бамблы и лимонады: Вишнёвый бамбл -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="lemonade">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Вишнёвый+бамбл';"
-              alt="Вишнёвый бамбл"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Бамблы и лимонады</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Вишнёвый бамбл</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Освежающий слоистый напиток на основе вишнёвого сока, карамели и эспрессо.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">500 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">400 ₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5. Бамблы и лимонады: Цитрусовый лимонад -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="lemonade">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Цитрусовый+лимонад';"
-              alt="Цитрусовый лимонад"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Бамблы и лимонады</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Цитрусовый лимонад</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Освежающий газированный напиток с натуральным цитрусом и льдом.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">400 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">240 ₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 6. Кофе: Капучино -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="coffee">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Капучино';"
-              alt="Капучино"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Кофе</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Капучино</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Классический кофейный напиток на 100% арабике с плотной молочной пенкой.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">300 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">169 ₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7. Кофе: Капучино Большой -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="coffee">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Капучино+Большой';"
-              alt="Капучино Большой"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Кофе</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Капучино Большой</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Двойная порция эспрессо из отборной арабики и бархатистое взбитое молоко.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">400 мл</span>
-              <span class="text-lg font-extrabold text-bobaText">219 ₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8. Десерты: Пирожное Моти -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="desserts">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Пирожное+Моти';"
-              alt="Пирожное Моти"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Десерты</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Пирожное Моти</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Нежный японский десерт из рисового теста с воздушным крем-чизом и ягодами.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">60 г</span>
-              <span class="text-lg font-extrabold text-bobaText">180 ₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 9. Десерты: Чизкейк на палочке -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="desserts">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Чизкейк+на+палочке';"
-              alt="Чизкейк на палочке"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Десерты</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Чизкейк на палочке</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Сливочный творожный чизкейк в глазури из бельгийского шоколада.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">90 г</span>
-              <span class="text-lg font-extrabold text-bobaText">220 ₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 10. Сэндвичи: Сэндвич с курицей и сыром -->
-        <article class="menu-card bg-white/95 backdrop-blur-sm border border-bobaBorder rounded-card overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col" data-category="food">
-          <div class="h-60 w-full bg-gradient-to-b from-[#fdf3f6] to-[#faf6f7] p-3.5 flex items-center justify-center overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/fcebef/d45876?text=Сэндвич';"
-              alt="Сэндвич с курицей и сыром"
-              class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-sm"
-            >
-          </div>
-          <div class="p-5 flex flex-col flex-grow">
-            <span class="text-xs font-bold uppercase tracking-wider text-bobaAccentHover mb-1.5">Сэндвичи</span>
-            <h3 class="text-lg font-bold text-bobaText mb-2">Сэндвич с курицей и сыром</h3>
-            <p class="text-sm text-bobaMuted mb-5 flex-grow leading-relaxed">
-              Хрустящий тостовый хлеб, нежное куриное филе, сыр, свежие овощи и соус.
-            </p>
-            <div class="pt-3.5 border-t border-bobaBorder flex items-center justify-between">
-              <span class="text-xs font-semibold text-bobaMuted bg-bobaBg px-2.5 py-1 rounded-lg">180 г</span>
-              <span class="text-lg font-extrabold text-bobaText">260 ₽</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Нижний блок контактов и соцсетей на кофейно-коричневом фоне -->
-  <section id="contacts" class="py-12 sm:py-16 px-4 sm:px-6 text-white">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8 sm:mb-10 tracking-tight text-white">
-        Контакты и соцсети
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Карточка: Адрес и режим работы -->
-        <div class="bg-[#2c1d17]/75 backdrop-blur-md border border-white/15 rounded-card p-6 flex flex-col justify-between shadow-lg">
-          <div>
-            <h3 class="text-lg font-bold mb-3 text-[#fcebef]">Адрес и режим работы</h3>
-            <p class="text-sm sm:text-base text-white/90 mb-2">
-              г. Усть-Лабинск, ул. Красная, 228 (1 этаж)
-            </p>
-            <p class="text-sm sm:text-base text-white/70 mb-5">
-              Ежедневно до 22:00
-            </p>
-          </div>
-          <div>
-            <a href="https://yandex.ru/maps/org/boba/37827719944/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto bg-bobaAccent hover:bg-bobaAccentHover text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors shadow-sm">
-              Открыть в Яндекс Картах
-            </a>
           </div>
         </div>
 
-        <!-- Карточка: Телефоны для связи -->
-        <div class="bg-[#2c1d17]/75 backdrop-blur-md border border-white/15 rounded-card p-6 shadow-lg">
-          <h3 class="text-lg font-bold mb-3 text-[#fcebef]">Телефоны для связи</h3>
-          <p class="text-sm text-white/70 mb-4">
-            Позвоните нам, чтобы уточнить наличие напитков или десертов:
-          </p>
-          <div class="space-y-2.5">
-            <a href="tel:+79118323819" class="block text-base sm:text-lg font-bold text-white hover:text-[#f8a5ba] transition-colors">
-              +7 (911) 832-38-19
-            </a>
-            <a href="tel:+79186562436" class="block text-base sm:text-lg font-bold text-white hover:text-[#f8a5ba] transition-colors">
-              +7 (918) 656-24-36
-            </a>
-          </div>
-        </div>
-
-        <!-- Карточка: Соцсети -->
-        <div class="bg-[#2c1d17]/75 backdrop-blur-md border border-white/15 rounded-card p-6 flex flex-col justify-between shadow-lg">
-          <div>
-            <h3 class="text-lg font-bold mb-3 text-[#fcebef]">Мы в соцсетях</h3>
-            <p class="text-sm sm:text-base text-white/70 mb-5">
-              Следите за сезонными новинками меню и новостями кофейни во ВКонтакте.
-            </p>
-          </div>
-          <div>
-            <a href="https://vk.ru/bobateaandcoffee" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto bg-[#0077ff] hover:bg-[#0066dd] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors shadow-sm">
-              Группа ВКонтакте
-            </a>
-          </div>
+        <div class="builder-summary">
+          <h3>Твой напиток BOBA</h3>
+          <div class="recipe-text" id="recipe-preview">Бабл ти на основе матчи (молоко + матча) • Клубника • Тапиока</div>
+          <div class="builder-price">400 ₽</div>
+          <a id="tg-order-btn" href="#" target="_blank" class="btn btn-pink" style="width: 100%;">Заказать в Telegram</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Подвал -->
-  <footer class="py-6 px-4 text-center text-xs sm:text-sm text-white/60 border-t border-white/10">
-    <div class="max-w-6xl mx-auto">
-      Кофейня «Боба» • г. Усть-Лабинск, ул. Красная, 228
+    <section>
+      <h2>Разделы меню и атмосфера</h2>
+      <p class="sub">Всё меню с составами и объёмами собрано на отдельной странице</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img"><img src="coffee.webp" alt="Кофе BOBA" /></div>
+          <div class="card-body">
+            <div>
+              <h3>Кофе и лимонады</h3>
+              <p>Вишневый бамбл (500 мл) и 6 видов освежающих классических лимонадов на содовой с натуральным пюре и мятой.</p>
+            </div>
+            <div class="card-foot"><span>400 ₽</span><a href="menu.html#lemonades">Смотреть меню →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="desserts.webp" alt="Витрина десертов BOBA" /></div>
+          <div class="card-body">
+            <div>
+              <h3>Витрина кофейни</h3>
+              <p>Свежие десерты и пирожные на витрине в зале кофейни в дополнение к напиткам.</p>
+            </div>
+            <div class="card-foot"><span>Уточняйте в зале</span><a href="about.html">Адрес →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="hall.webp" alt="Интерьер BOBA Усть-Лабинск" /></div>
+          <div class="card-body">
+            <div>
+              <h3>Зал на Красной, 228</h3>
+              <p>Изумрудные диваны, розовый неон BOBA и фотозона с пушистым зеркалом в центре Усть-Лабинска.</p>
+            </div>
+            <div class="card-foot"><span>Красная, 228</span><a href="about.html">Контакты →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>BOBA — баблти и кофе</strong> • г. Усть-Лабинск, ул. Красная, 228</div>
+      <div>Ежедневно до 22:00 • +7 (911) 832-38-19 / +7 (918) 656-24-36</div>
     </div>
   </footer>
 
-  <!-- Логика фильтрации карточек меню -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const tabButtons = document.querySelectorAll('.tab-btn');
-      const menuCards = document.querySelectorAll('.menu-card');
+    let base = "Бабл ти на основе матчи (молоко + матча)", syrup = "Клубника", topping = "Тапиока";
 
-      tabButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          // Сброс активных стилей у всех кнопок
-          tabButtons.forEach((btn) => {
-            btn.classList.remove('bg-bobaText', 'text-white', 'border-bobaText', 'shadow-sm');
-            btn.classList.add('bg-white/90', 'text-bobaText', 'border-bobaBorder');
-          });
+    function updateBuilder() {
+      const text = `${base} • ${syrup} • ${topping}`;
+      document.getElementById("recipe-preview").textContent = text;
+      const msg = encodeURIComponent(`Добрый день! Хочу заказать в BOBA: ${text} (400 ₽).`);
+      document.getElementById("tg-order-btn").href = `https://t.me/+79118323819?text=${msg}`;
+    }
 
-          // Установка активного стиля выбранной вкладке
-          button.classList.remove('bg-white/90', 'text-bobaText', 'border-bobaBorder');
-          button.classList.add('bg-bobaText', 'text-white', 'border-bobaText', 'shadow-sm');
-
-          const selectedCategory = button.getAttribute('data-filter');
-
-          // Показ или скрытие карточек в зависимости от категории
-          menuCards.forEach((card) => {
-            const cardCategory = card.getAttribute('data-category');
-            if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
+    function bindChips(containerId, cb) {
+      const btns = document.querySelectorAll(`#${containerId} .chip`);
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          cb(btn);
+          updateBuilder();
         });
       });
-    });
-  </script>
+    }
 
+    bindChips("base-chips", b => { base = b.dataset.val; });
+    bindChips("syrup-chips", b => { syrup = b.dataset.val; });
+    bindChips("topping-chips", b => { topping = b.dataset.val; });
+    updateBuilder();
+  </script>
 </body>
 </html>

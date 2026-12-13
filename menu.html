@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Меню и предзаказ — BOBA Усть-Лабинск</title>
+  <style>
+    :root {
+      --bg: #121013;
+      --card: #1c181e;
+      --card-2: #252028;
+      --text: #faf6f9;
+      --muted: #b7aeb8;
+      --pink: #ff3b8d;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 105px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(18, 16, 19, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-weight: 900; font-size: 1.35rem;
+    }
+    .logo-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--pink); box-shadow: 0 0 14px var(--pink);
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--pink); }
+
+    .page-head { padding: 36px 0 16px; }
+    h1 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 8px; }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin: 22px 0 32px;
+      position: sticky; top: 70px; z-index: 40;
+      background: rgba(18, 16, 19, 0.92);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs a {
+      padding: 8px 16px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: all 0.15s;
+    }
+    .tabs a:hover { border-color: var(--pink); color: var(--pink); }
+
+    .menu-section { margin-bottom: 46px; scroll-margin-top: 135px; }
+    .menu-section h2 {
+      font-size: 1.45rem; margin-bottom: 16px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border); color: var(--pink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+    .item:hover { border-color: rgba(255, 59, 141, 0.35); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .item h3 { font-size: 1.06rem; }
+    .price { font-weight: 800; color: var(--pink); white-space: nowrap; font-size: 1.05rem; }
+    .item p { color: var(--muted); font-size: 0.89rem; margin-top: 6px; }
+    .item-bottom {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .vol { font-size: 0.84rem; color: var(--muted); }
+    .add-btn {
+      padding: 8px 16px; border-radius: 10px;
+      background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .add-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .add-btn.added { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+    /* Плавающая корзина */
+    .cart-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 820px;
+      background: #231d26; border: 1px solid var(--pink);
+      border-radius: 18px; padding: 14px 20px;
+      display: none; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7); z-index: 90;
+    }
+    .cart-bar.visible { display: flex; }
+    .cart-info strong { display: block; font-size: 1.02rem; }
+    .cart-info span { color: var(--muted); font-size: 0.85rem; display: block; max-width: 480px; }
+    .cart-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-send {
+      padding: 11px 18px; border-radius: 12px; background: var(--pink);
+      color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap;
+    }
+    .btn-clear {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 11px 13px; border-radius: 12px; cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .cart-bar { flex-direction: column; align-items: stretch; text-align: center; }
+      .cart-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> boba</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="menu.html" class="active">Меню и корзина</a></li>
+        <li><a href="about.html">О кофейне и контакты</a></li>
+      </ul>
+      <a href="index.html#builder" style="color: var(--pink); text-decoration: none; font-weight: 600;">Конструктор →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Меню BOBA</h1>
+      <p style="color: var(--muted);">Добавляйте напитки в корзину — заказ соберётся в готовое сообщение для бариста</p>
+    </div>
+
+    <div class="tabs">
+      <a href="#matcha-boba">Бабл ти на основе матчи</a>
+      <a href="#lemonades">Классические лимонады</a>
+      <a href="#lemonades-boba">Лимонады бабл ти</a>
+      <a href="#coffee">Кофе</a>
+    </div>
+
+    <!-- РАЗДЕЛ 1: БАБЛ ТИ НА ОСНОВЕ МАТЧИ -->
+    <section id="matcha-boba" class="menu-section">
+      <h2>Бабл ти на основе матчи</h2>
+      <div class="grid">
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Клубника</h3><span class="price">400 ₽</span></div>
+            <p>В составе: тапиока, клубничный сироп, молоко, розовая матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Бабл ти на основе матчи: Клубника (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Кокос</h3><span class="price">400 ₽</span></div>
+            <p>В составе: тапиока, кокосовый сироп, молоко, голубая матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">300 мл</span>
+            <button class="add-btn" onclick="addToCart('Бабл ти на основе матчи: Кокос (300 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Белый шоколад</h3><span class="price">400 ₽</span></div>
+            <p>В составе: тапиока, сироп белый шоколад, молоко, матча, крем чик.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Бабл ти на основе матчи: Белый шоколад (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Манго</h3><span class="price">400 ₽</span></div>
+            <p>В составе: тапиока, манго сироп, молоко, матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Бабл ти на основе матчи: Манго (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Банан</h3><span class="price">400 ₽</span></div>
+            <p>В составе: тапиока, банановый сироп, молоко, розовая матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Бабл ти на основе матчи: Банан (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Карамель</h3><span class="price">400 ₽</span></div>
+            <p>В составе: тапиока, карамель, молоко, матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Бабл ти на основе матчи: Карамель (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: КЛАССИЧЕСКИЕ ЛИМОНАДЫ -->
+    <section id="lemonades" class="menu-section">
+      <h2>Классические лимонады</h2>
+      <div class="grid">
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Мохито Маракуйя</h3><span class="price">400 ₽</span></div>
+            <p>В составе: мята, лайм, маракуйя с косточкой (пюре), основа маракуйя, содовая.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад Мохито Маракуйя (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Апельсин-Маракуйя</h3><span class="price">400 ₽</span></div>
+            <p>В составе: дольки апельсина, пюре манго, сироп манго, сироп маракуйя, содовая.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад Апельсин-Маракуйя (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Мохито</h3><span class="price">400 ₽</span></div>
+            <p>В составе: мята, лайм, лимон, лимонная основа, сахарный сироп, содовая.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад Мохито (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Черника Ваниль</h3><span class="price">400 ₽</span></div>
+            <p>В составе: черничный сироп, ванильный сироп, лимонная основа, содовая, голубая матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад Черника Ваниль (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Мохито Клубничный</h3><span class="price">400 ₽</span></div>
+            <p>В составе: мята, лайм, лимон, клубничный сироп, лимонная основа, содовая.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад Мохито Клубничный (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Лавандовый</h3><span class="price">400 ₽</span></div>
+            <p>В составе: сироп лаванда, лимон, лимонная основа, содовая.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад Лавандовый (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: ЛИМОНАДЫ БАБЛ ТИ -->
+    <section id="lemonades-boba" class="menu-section">
+      <h2>Лимонады бабл ти</h2>
+      <div class="grid">
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Ежевика Гибискус</h3><span class="price">400 ₽</span></div>
+            <p>В составе: джус болл черника, сироп ежевики, сироп гибискус, содовая.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад бабл ти Ежевика Гибискус (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Кумкват Черника</h3><span class="price">400 ₽</span></div>
+            <p>В составе: джус болл черника, сироп черника, сироп кумкват, содовая, голубая матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад бабл ти Кумкват Черника (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Матча Манго</h3><span class="price">400 ₽</span></div>
+            <p>В составе: джус болл манго, сироп манго, содовая, матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад бабл ти Матча Манго (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Матча Маракуйя</h3><span class="price">400 ₽</span></div>
+            <p>В составе: джус болл маракуйя, сироп маракуйя, содовая, розовая матча.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Лимонад бабл ти Матча Маракуйя (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: КОФЕ -->
+    <section id="coffee" class="menu-section">
+      <h2>Кофе</h2>
+      <div class="grid">
+        <div class="item">
+          <div>
+            <div class="item-top"><h3>Вишневый бамбл</h3><span class="price">400 ₽</span></div>
+            <p>Освежающий кофейный напиток.</p>
+          </div>
+          <div class="item-bottom">
+            <span class="vol">500 мл</span>
+            <button class="add-btn" onclick="addToCart('Вишневый бамбл (500 мл)', 400, this)">+ В заказ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-info">
+      <strong id="cart-total">Итого: 0 ₽ (0 шт.)</strong>
+      <span id="cart-items-list">Выберите позиции из меню</span>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" onclick="clearCart()">Очистить</button>
+      <a href="#" target="_blank" id="cart-tg-link" class="btn-send">Отправить заказ в TG</a>
+    </div>
+  </div>
+
+  <script>
+    const cart = {};
+
+    function addToCart(name, price, btn) {
+      if (!cart[name]) {
+        cart[name] = { price, qty: 0 };
+      }
+      cart[name].qty += 1;
+
+      btn.textContent = `✓ В заказе (${cart[name].qty})`;
+      btn.classList.add("added");
+      setTimeout(() => {
+        btn.textContent = "+ В заказ";
+        btn.classList.remove("added");
+      }, 1000);
+
+      renderCart();
+    }
+
+    function clearCart() {
+      for (const key in cart) delete cart[key];
+      renderCart();
+    }
+
+    function renderCart() {
+      const bar = document.getElementById("cart-bar");
+      const keys = Object.keys(cart);
+      if (!keys.length) {
+        bar.classList.remove("visible");
+        return;
+      }
+
+      bar.classList.add("visible");
+      let totalSum = 0;
+      let totalQty = 0;
+      const summaryParts = [];
+      const messageLines = [];
+
+      keys.forEach(name => {
+        const item = cart[name];
+        const lineSum = item.price * item.qty;
+        totalSum += lineSum;
+        totalQty += item.qty;
+        const label = item.qty > 1 ? `${name} ×${item.qty}` : name;
+        summaryParts.push(label);
+        messageLines.push(`• ${label} — ${lineSum} ₽`);
+      });
+
+      document.getElementById("cart-total").textContent = `Итого: ${totalSum} ₽ (${totalQty} шт.)`;
+      document.getElementById("cart-items-list").textContent = summaryParts.join(", ");
+
+      const msg = encodeURIComponent(
+        `Добрый день! Хочу сделать предзаказ в BOBA:\n${messageLines.join("\n")}\n\nИтого: ${totalSum} ₽`
+      );
+      document.getElementById("cart-tg-link").href = `https://t.me/+79118323819?text=${msg}`;
+    }
+  </script>
+</body>
+</html>
